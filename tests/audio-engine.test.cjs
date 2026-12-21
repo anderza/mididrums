@@ -1,0 +1,21 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(require('node:path').join(__dirname,'..','web','template.html'),'utf8');const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+let maxDecodes=0, inflight=0, decodeCount=0, connected=0, disconnected=0;
+const param=()=>({value:1,setTargetAtTime(){},setValueAtTime(){},linearRampToValueAtTime(){},cancelScheduledValues(){},cancelAndHoldAtTime(){}});
+const node=()=>({gain:param(),playbackRate:param(),connect(b){connected++;return b},disconnect(){disconnected++},start(){},stop(){this.stopped=true;setImmediate(()=>this.onended?.())}});
+const context={currentTime:1,createGain:node,createBufferSource:node,decodeAudioData:async(data,resolve)=>{decodeCount++;inflight++;maxDecodes=Math.max(maxDecodes,inflight);await new Promise(r=>setTimeout(r,3));inflight--;resolve({duration:10,length:480000,numberOfChannels:1})}};
+const ids=Array.from({length:18},(_,i)=>'bank'+i);const zone=[0,127,6000,48000,0,1000,'AA=='];const INST=Object.fromEntries(ids.map(id=>[id,{rel:.3,z:[zone,zone]}]));
+const track={parts:ids.slice(0,16).map((id,i)=>({inst:id,vol:.8,mute:i===15,notes:[{t:0,d:1,n:60,v:100}]}))};
+const sandbox={ctx:context,LOW_POWER:true,INST,track:()=>track,initAudio(){},eqBands:[],makeup:node(),master:node(),queued:[],performance,setTimeout,clearTimeout,atob,Uint8Array,console};vm.createContext(sandbox);
+vm.runInContext(section('function b64ToBuf','const pendingDrums')+section('const instBufs=','// changes to a shipped example'),sandbox);
+(async()=>{
+const run=s=>vm.runInContext(s,sandbox);
+await run('Promise.all([loadParts(),loadParts()])');assert.equal(maxDecodes,2);assert.equal(decodeCount,32);assert.equal(run('instCache.size'),16);
+assert.equal(run('zoneChoices("bank0",60)===zoneChoices("bank0",60)'),true);
+run('for(let i=0;i<16;i++) for(let j=0;j<20;j++) instVoice(track().parts[i],48+j%12,100,1);');
+const live=run('[...instVoices].filter(v=>(v.cutAt??Infinity)>1&&v.when<=1&&v.end>1).length');assert(live<=48);assert.equal(run('[...instVoices].filter(v=>v.p===track().parts[15]).length'),0);
+run('track().parts[0].solo=true; applyLevels();');assert.equal(run('[...instVoices].filter(v=>v.p!==track().parts[0]&&(v.cutAt??Infinity)>1).length'),0);
+run('stopInstVoices()');await new Promise(r=>setTimeout(r,20));assert.equal(run('instVoices.size'),0);
+run('track().parts.splice(1); applyLevels();');assert.equal(run('partBuses.size'),1);assert(run('instCache.size')<=6);assert(disconnected>0);
+console.log(JSON.stringify({banks:16,decodeCount,maxDecodes,liveVoiceCap:live,mutedVoices:0,soloPassed:true,stopped:true,cacheAfterRemoving:run('instCache.size'),connected,disconnected}));
+})().catch(e=>{console.error(e);process.exit(1)});

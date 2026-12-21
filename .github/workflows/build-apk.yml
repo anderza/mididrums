@@ -26,6 +26,11 @@ jobs:
       - name: Build player page
         run: python3 web/build.py
 
+      - name: Audio and studio regression tests
+        run: |
+          node tests/audio-engine.test.cjs
+          node tests/studio-render.test.cjs
+
       - name: Signing key
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
@@ -39,18 +44,18 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk out/MidiDrums.apk
+          cp app/build/outputs/apk/release/app-release.apk out/ZADrumsMidi.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MidiDrums-apk
-          path: out/MidiDrums.apk
+          name: ZADrumsMidi-apk
+          path: out/ZADrumsMidi.apk
 
       # a release per build gives a direct download link that opens on a phone
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: ZaDrumsMidi, сборка ${{ github.run_number }}
-          files: out/MidiDrums.apk
+          name: ZADrumsMidi, сборка ${{ github.run_number }}
+          files: out/ZADrumsMidi.apk
           make_latest: true
