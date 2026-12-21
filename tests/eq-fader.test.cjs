@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const t=fs.readFileSync(require('node:path').join(__dirname,'..','web','template.html'),'utf8');
+const nodes={}, faders=Array.from({length:9},()=>({min:'-12',max:'12',value:0,style:{getPropertyValue(k){return this[k]||''},setProperty(k,v){this[k]=v}}}));
+const eqStrips={querySelector:s=>faders[+s.match(/\d+/)[0]],querySelectorAll:()=>faders};
+Object.defineProperty(eqStrips,'innerHTML',{set(s){for(const match of s.matchAll(/value="([^"]+)" data-i="(\d+)"/g))faders[+match[2]].value=+match[1]}});
+let saved,updated;const box={$:id=>id==='eqStrips'?eqStrips:(nodes[id]??={}),document:{getElementById:id=>nodes[id]??={},querySelectorAll:()=>[]},store:{get:()=>null,set:(k,v)=>saved=JSON.parse(v)},ctx:{currentTime:1},eqBands:Array.from({length:9},()=>({gain:{setTargetAtTime(v){updated=v}}}))};
+vm.createContext(box);vm.runInContext(t.slice(t.indexOf('const EQ_F='),t.indexOf('/* ---------- player ---------- */'))+t.slice(t.indexOf('function sliderFill('),t.indexOf("['seek','tempo','vol'].forEach")),box);
+vm.runInContext('renderEq()',box);assert(faders.every(f=>f.style['--fill']==='50.0%'));
+vm.runInContext('setEq(0,12); setEq(8,-12)',box);assert.equal(faders[0].style['--fill'],'100.0%');assert.equal(faders[8].style['--fill'],'0.0%');assert.equal(updated,-12);assert.equal(saved[0],12);
+vm.runInContext('EQ_F.forEach((_,i)=>setEq(i,0)); renderEq()',box);assert(faders.every(f=>f.style['--fill']==='50.0%'));console.log('EQ: 9 bands, gain, rail fill, reset passed');

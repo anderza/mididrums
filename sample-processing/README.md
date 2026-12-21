@@ -1,0 +1,3 @@
+Reproduction: create a work directory containing original kitdata-before.json (from ZADrumsMidi 1.42), a source/web directory, and avl/ with original WAVs (as named in the script). Run process_avl.py there with Python, numpy, scipy and ffmpeg. Source WAVs and license are linked in ../AVL-SAMPLE-LICENSE.md. The resulting bank is already embedded in web/kitdata.json in this archive.
+
+1.45: process_genres.py takes kitdata-144.json and the same avl/ and red/ source files as the earlier processors, adds five curated acoustic variants and two synthesized electronic banks, and writes the resulting embedded bank. Existing sample payloads stay byte-identical. The prebuilt bank is included; to run the app, the original unprocessed sample files are not required.

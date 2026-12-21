@@ -387,6 +387,79 @@ h1{color:var(--fg);font-weight:600;letter-spacing:.04em;font-size:22px}
 .kb-w.on{background:linear-gradient(#ffe2a0,var(--hit))}.kb-b.on{background:var(--brass)}
 @media (orientation:landscape) and (max-height:560px){.app{gap:6px}.app>header{padding:4px 8px}h1{font-size:16px}.transport{padding:6px 8px}.st-top{padding:3px}.pad{border-radius:10px}}
 
+
+/* ZADrumsMidi / Ander compact drum surface */
+.app{max-width:480px;min-height:100dvh;padding:10px max(10px,env(safe-area-inset-right)) 12px max(10px,env(safe-area-inset-left));gap:8px;justify-content:center}
+.app>header{padding:7px 9px;gap:5px;flex-wrap:nowrap}
+.brand h1{font-size:20px;gap:4px;white-space:nowrap}
+.brand .copy{font-size:9px}
+.status{font-size:10px;text-align:right;max-width:35%;overflow-wrap:anywhere}
+.kits{gap:5px}.kit{padding:5px 3px;font-size:12px}
+.app>.padsec{flex:none;min-height:0;gap:8px;align-items:stretch;justify-content:flex-start}
+.pads{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(45px,10dvh,76px);gap:6px}
+.pad{width:100%;height:100%;box-sizing:border-box;font-size:12px;line-height:1.18;border-radius:9px}
+.roll-panel{width:100%;min-width:0;box-sizing:border-box;background:#171719;border:1px solid #09090a;border-radius:10px;padding:7px;box-shadow:inset 0 1px 1px #34343a,0 2px 8px #0005}
+.roll-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 5px;gap:8px;font-size:11px;color:var(--muted)}
+.roll-head b{font-family:var(--display);font-size:11px;font-weight:500;color:var(--fg);letter-spacing:.06em}
+.roll-head output{font-size:10px;color:var(--brass);font-variant-numeric:tabular-nums}
+.roll-body{display:grid;grid-template-columns:56px minmax(0,1fr);height:120px;position:relative}
+.roll-labels{display:grid;grid-template-rows:16px repeat(8,1fr);height:100%;font-size:9px;line-height:1;min-width:0}
+.roll-labels span{display:flex;align-items:center;gap:4px;color:#b6b6be;white-space:nowrap;overflow:hidden}
+.roll-labels i{height:5px;width:5px;border-radius:1px;flex:none;background:var(--note-color)}
+.roll-grid{position:relative;height:100%;min-width:0;background:#101114;overflow:hidden;touch-action:pan-y;cursor:crosshair;border-radius:3px}
+.roll-grid canvas{display:block;width:100%;height:100%;pointer-events:none}
+.roll-cursor{position:absolute;top:0;bottom:0;left:0;width:2px;background:#f7a51c;box-shadow:0 0 5px #f7a51c88;pointer-events:none;will-change:transform}
+.roll-cursor::before{content:"";position:absolute;left:-3px;top:0;width:8px;height:5px;background:#f7a51c;border-radius:1px}
+.trackbar{gap:5px}.trackbar .ctl{width:33px;height:33px}.trk{height:34px;font-size:12px;padding:4px 7px}
+.transport{gap:6px;padding:8px;border-radius:10px}
+.transport .row{gap:6px}
+.transport .row>.ctl,.transport .play{width:33px;height:33px}
+.sliders{grid-template-columns:1fr;gap:1px}
+.field{grid-template-columns:46px minmax(0,1fr) 38px;gap:7px}
+.field label,.field output{font-size:11px}
+.transport #seek,.transport #tempo,.transport #vol{-webkit-appearance:none;appearance:none;background:transparent;height:22px;min-width:0;cursor:pointer;--fill:0%;padding:0}
+.transport #seek::-webkit-slider-runnable-track,.transport #tempo::-webkit-slider-runnable-track,.transport #vol::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(to right,var(--brass) 0 var(--fill),#55555d var(--fill) 100%)}
+.transport #seek::-webkit-slider-thumb,.transport #tempo::-webkit-slider-thumb,.transport #vol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:#f1f1f3;border:1px solid #b9b9bd;box-shadow:0 1px 3px #0009;margin-top:-5px}
+.transport #seek::-moz-range-track,.transport #tempo::-moz-range-track,.transport #vol::-moz-range-track{height:3px;border-radius:4px;background:#55555d}
+.transport #seek::-moz-range-progress,.transport #tempo::-moz-range-progress,.transport #vol::-moz-range-progress{height:3px;background:var(--brass);border-radius:4px}
+.transport #seek::-moz-range-thumb,.transport #tempo::-moz-range-thumb,.transport #vol::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#f1f1f3;border:1px solid #b9b9bd}
+.row2 select{font-size:11px;padding:4px 7px}.row2 .mixbtn{font-size:11px;padding:4px 9px}
+#time{font-size:11px;min-width:76px;text-align:center}
+#studio,#proll,#instSheet,#actSheet{display:none!important}
+@media(max-width:360px){.brand h1{font-size:18px}.status{font-size:9px}.pad{font-size:11px}.roll-labels{font-size:8px}.roll-body{grid-template-columns:49px minmax(0,1fr)}}
+@media(max-height:710px) and (orientation:portrait){.app{gap:6px;padding-block:7px;justify-content:flex-start}.pads{grid-auto-rows:clamp(40px,9dvh,60px)}.roll-body{height:103px}.roll-panel{padding:6px}.transport{padding:6px;gap:4px}.app>.padsec{gap:6px}.kit{padding:4px 2px}}
+@media(orientation:landscape) and (max-height:560px){
+ .app{max-width:960px;min-height:0;height:100dvh;grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr);grid-template-rows:auto auto auto 1fr;column-gap:10px;row-gap:6px;padding:7px 10px;justify-content:initial}
+ .app>.padsec{grid-column:1;grid-row:1/-1;align-items:stretch;justify-content:center;gap:8px}
+ .app>header{grid-column:2;grid-row:1}.app>section:not(.padsec):not(.trksec):not(.transport){grid-column:2;grid-row:2}
+ .app>.trksec{grid-column:2;grid-row:3}.app>.transport{grid-column:2;grid-row:4;align-self:start}
+ .app>.about:not([hidden]){position:fixed;top:8px;right:8px;z-index:80;width:min(360px,50vw);max-height:85vh}
+ .pads{grid-auto-rows:clamp(40px,17dvh,76px)}.roll-body{height:clamp(84px,32dvh,122px)}
+ .transport .row>.ctl,.transport .play{width:30px;height:30px}
+ .transport{gap:4px;padding:6px}.field{gap:5px}.row2 select{min-width:0}
+}
+
+
+/* Ander: identical 3px amber-filled rails and 13px round handles for EQ. */
+#eqStrips{--eq-height:clamp(90px,30vh,150px)}
+#eqStrips .fwrap{position:relative;height:var(--eq-height);width:100%;min-width:0}
+#eqStrips input.fader{
+ -webkit-appearance:none;appearance:none;writing-mode:horizontal-tb;direction:ltr;
+ position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);
+ width:var(--eq-height);height:24px;margin:0;padding:0;background:transparent;
+ --fill:50%;cursor:pointer;touch-action:none;
+}
+#eqStrips input.fader::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(to right,var(--brass) 0 var(--fill),#55555d var(--fill) 100%)}
+#eqStrips input.fader::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:#f1f1f3;border:1px solid #b9b9bd;box-shadow:0 1px 3px #0009;margin-top:-5px}
+#eqStrips input.fader::-moz-range-track{height:3px;border-radius:4px;background:#55555d}
+#eqStrips input.fader::-moz-range-progress{height:3px;background:var(--brass);border-radius:4px}
+#eqStrips input.fader::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#f1f1f3;border:1px solid #b9b9bd}
+
+.kit{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.kit-caret{font-size:10px;opacity:.65;margin-left:3px}
+.kit-options{grid-template-columns:1fr}
+.kit-options .snd{min-height:52px}
+.kit-options .snd[aria-pressed="true"]{border-color:#ed8737;color:#ed8737;box-shadow:inset 0 0 0 1px #ed8737}
 </style>
 
 <div class="app">
@@ -399,7 +472,8 @@ h1{color:var(--fg);font-weight:600;letter-spacing:.04em;font-size:22px}
   </header>
 
   <div class="about" id="about" hidden>
-    <b>Пэды</b>: нажатие играет звук. Долгое нажатие на «Бочка», «Малый», «Томы», «Крэш» или «Райд» открывает выбор звука.
+    <p><b>Акустические установки Pearl / Ludwig:</b> Ander Live Rock, Modern Metal, Punk, Pop и их варианты (Black Pearl / Red Zeppelin) — обработанные сэмплы AVL Drumkits, Glen MacArthur (2015), <a href="https://www.bandshed.net/avldrumkits/">источник</a>; сэмплы распространяются по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Изменения: обрезка, EQ, огибающая, нормализация и MP3-кодирование. Записи из <a href="https://github.com/backmeupplz/drumkit-kits">drumkit-kits</a> и <a href="https://github.com/studiorack/avl-drumkits">avl-drumkits</a>. Модерн: короткий синтезированный акцент в бочке и малом.</p>
+    <b>Пресеты</b>: удерживайте жанровую кнопку, чтобы выбрать и прослушать установку; выбор запоминается отдельно для каждого жанра. <b>Пэды</b>: нажатие играет звук. Долгое нажатие на «Бочка», «Малый», «Томы», «Крэш» или «Райд» открывает выбор звука.
     <b>Часы</b>: отсчёт 1, 2, 3 в темпе дорожки, на следующую долю трек начинает играть. Нажмите ещё раз, чтобы отменить отсчёт.
     <b>EQ</b>: эквалайзер на весь звук. <b>Красная кнопка</b>: запись с пэдов. Если трек играет, удары записываются прямо в него поверх его нот; если стоит, получается новая дорожка. Второе нажатие сохраняет. Играются ноты ударных по стандарту General MIDI (обычно 10-й канал). Сэмплы: FluidR3 GM, лицензия MIT. Работает без интернета, в приложении играет и в фоне. Версия 35. <b>Крутилка Л/П</b>: баланс влево-вправо, двойное нажатие возвращает в центр.
   </div>
@@ -409,8 +483,16 @@ h1{color:var(--fg);font-weight:600;letter-spacing:.04em;font-size:22px}
   </section>
 
   <section class="padsec">
-    <button class="studio-btn" id="studioOpen"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h3V7zm5 0v10h4V7zm6 0v10h3V7z"/></svg>Студия</button>
     <div class="pads" id="pads"></div>
+    <div class="roll-panel">
+      <div class="roll-head"><b>MIDI • УДАРНЫЕ</b><output id="rollRange">Такты 1–4</output></div>
+      <div class="roll-body">
+        <div class="roll-labels" id="rollLabels" aria-hidden="true"></div>
+        <div class="roll-grid" id="rollGrid" role="group" tabindex="0" aria-label="Пианоролл ударных">
+          <canvas id="rollCanvas" aria-hidden="true"></canvas><div class="roll-cursor" id="rollCursor" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="trksec">
@@ -492,6 +574,12 @@ h1{color:var(--fg);font-weight:600;letter-spacing:.04em;font-size:22px}
     <div class="ed-grid">
       <div class="ed-lanes" id="edLanes"></div>
       <div class="ed-scroll" id="edScroll"><div id="edSpacer"></div><canvas id="edCanvas"></canvas></div>
+    </div>
+  </div>
+  <div class="mixer" id="kitSheet" role="dialog" aria-label="Ударные установки" hidden>
+    <div class="mixer-in">
+      <div class="mix-head"><div class="mh"><h2 id="kitPickerTitle">Ударные установки</h2><small>Нажмите для выбора и прослушивания. Ручная замена отдельных пэдов сбрасывается.</small></div><div class="acts"><button id="kitPickerClose">Готово</button></div></div>
+      <div class="snds kit-options" id="kitOptions"></div>
     </div>
   </div>
   <div class="mixer" id="sndSheet" role="dialog" aria-label="Выбор звука" hidden>
@@ -602,13 +690,45 @@ const INST_IDS = Object.keys(INST);
 
 const KITS = [
   {id:'std',    name:'Стандарт',   desc:'Базовая установка General MIDI, почти без обработки', v:'0', fx:{low:0, mid:0, high:0, rev:0.12, revLen:1.2, thr:-12, ratio:1.8, sat:0.6, gain:11}},
-  {id:'rock',   name:'Рок',        desc:'Мощная бочка, звонкий малый, живая комната', v:'16', fx:{low:4, mid:-1, high:2, rev:0.14, revLen:1.3, thr:-18, ratio:3, gain:2, sat:1.3}, faders:{verb:45}},
+  {id:'rock',   name:'Рок',        desc:'Ander Live Rock: записанные акустические барабаны, естественная атака и комната', v:'ander-rock', fx:{low:1.5, mid:-0.8, high:0.4, rev:0.16, revLen:1.15, thr:-13, ratio:2.0, att:0.014, gain:2.0, sat:0.65}, faders:{verb:70,amb:65,oh:65}},
   {id:'punk',   name:'Панк-рок',   desc:'Басовый и плотный, мягкий верх, без комнаты', v:'0', fx:{low:6, mid:-1, high:-1, rev:0.2, revLen:0.6, thr:-20, ratio:2.5, att:0.012, gain:5, sat:1.5}, faders:{amb:0, verb:40}},
-  {id:'modern', name:'Модерн',     desc:'Плотный компрессированный звук, щелчок бочки', v:'11', fx:{low:5, mid:-4, high:5, rev:0.05, revLen:0.7, thr:-28, ratio:8, gain:7, sat:1.2}, faders:{verb:20}},
+  {id:'modern', name:'Модерн',     desc:'Ander Modern Metal: Ludwig/Pork Pie, короткая плотная бочка с атакой, сухой хлёсткий малый, рототомы', v:'ander-modern', fx:{low:1.0, mid:-2.5, high:1.5, rev:0.018, revLen:0.38, thr:-17, ratio:3.4, att:0.012, gain:3.0, sat:0.60}, faders:{verb:12,amb:15,oh:55}},
   {id:'pop',    name:'Поп',        desc:'Чистая студийная установка, мягкий ревер',     v:'0',  fx:{low:1, mid:0,  high:3, rev:0.22, revLen:1.4, thr:-20, ratio:2.5, gain:8.5}, faders:{verb:85}},
   {id:'electro',name:'Электро 808',desc:'Драм-машина: гулкая бочка и сухой малый',      v:'21', fx:{low:3, mid:-1, high:1, rev:0.12, revLen:1.0, thr:-20, ratio:3, gain:1.5}},
 ];
 
+// Genres are buttons; variants are entire sample banks. Existing Rock / Modern defaults remain exact.
+const KIT_VARIANTS = {
+ std:[
+  {key:'original',label:'General MIDI',detail:'Прежняя универсальная установка'},
+  {key:'pearl',label:'Pearl Studio',detail:'Акустическая Pearl — ровная атака',v:'ander-pop-pearl',fx:{low:0,mid:-0.5,high:0,rev:0.09,revLen:.8,thr:-13,ratio:1.8,gain:2,sat:.5},faders:{amb:40,verb:50,oh:65}},
+  {key:'ludwig',label:'Ludwig Studio',detail:'Акустическая Ludwig / Pork Pie — мягкий объём',v:'ander-pop-ludwig',fx:{low:1,mid:-.5,high:0,rev:.1,revLen:.9,thr:-13,ratio:1.9,gain:2,sat:.5},faders:{amb:45,verb:50,oh:65}}],
+ rock:[
+  {key:'original',label:'Pearl Live Rock',detail:'Утверждённый Ander Live Rock — как в 1.44'},
+  {key:'ludwig',label:'Ludwig Classic Rock',detail:'Ludwig / Pork Pie — тёплая открытая установка',v:'ander-pop-ludwig',fx:{low:2,mid:-.5,high:1,rev:.18,revLen:1.25,thr:-13,ratio:2,gain:2,sat:.8},faders:{amb:70,verb:70,oh:75}},
+  {key:'power',label:'Power Rock GM',detail:'Прежняя мощная установка MIDI',v:'16',fx:{low:3,mid:-1,high:1,rev:.13,revLen:1,thr:-15,ratio:2.4,gain:5,sat:.8}}],
+ punk:[
+  {key:'pearl',label:'Pearl Punk Attack',detail:'Плотный акустический панк, жёсткая атака',v:'ander-punk-pearl',fx:{low:1,mid:1,high:.5,rev:.035,revLen:.45,thr:-16,ratio:2.7,gain:2,sat:.8},faders:{amb:10,verb:20,oh:55}},
+  {key:'ludwig',label:'Ludwig Skate Punk',detail:'Быстрые короткие удары и звонкий малый',v:'ander-punk-ludwig',fx:{low:1,mid:1,high:1.5,rev:.025,revLen:.40,thr:-15,ratio:2.5,gain:2,sat:.75},faders:{amb:10,verb:15,oh:58}},
+  {key:'original',label:'Punk Classic GM',detail:'Прежний басовый панк-пресет'}],
+ modern:[
+  {key:'original',label:'Ludwig Modern Metal',detail:'Утверждённый Modern Metal — как в 1.44'},
+  {key:'pearl',label:'Pearl Modern Punch',detail:'Pearl — более глубокая бочка, короткий малый',v:'ander-modern-pearl',fx:{low:2,mid:-2,high:2,rev:.025,revLen:.4,thr:-17,ratio:3.2,gain:3,sat:.6},faders:{amb:12,verb:15,oh:55}},
+  {key:'tight',label:'Modern Tight GM',detail:'Сухой компактный набор MIDI',v:'11',fx:{low:1,mid:-2,high:2,rev:.04,revLen:.45,thr:-17,ratio:3,gain:4,sat:.6},faders:{amb:15,verb:25,oh:55}}],
+ pop:[
+  {key:'ludwig',label:'Ludwig Pop Studio',detail:'Мягкий акустический поп-рок, чистый малый',v:'ander-pop-ludwig',fx:{low:1,mid:-1,high:1,rev:.13,revLen:1.15,thr:-14,ratio:2,gain:2,sat:.45},faders:{amb:50,verb:65,oh:65}},
+  {key:'pearl',label:'Pearl Pop Bright',detail:'Чистый яркий студийный поп-рок',v:'ander-pop-pearl',fx:{low:0,mid:-.5,high:2,rev:.10,revLen:.85,thr:-14,ratio:2.1,gain:2,sat:.45},faders:{amb:40,verb:55,oh:65}},
+  {key:'original',label:'Pop Classic GM',detail:'Прежняя студийная установка MIDI'}],
+ electro:[
+  {key:'original',label:'Electro 808 Classic',detail:'Прежняя электронная установка'},
+  {key:'deep',label:'Analog Deep',detail:'Синтезированные саб-бочка, хлопок и шумовые тарелки',v:'ander-electro-deep',fx:{low:1,mid:0,high:0,rev:.02,revLen:.35,thr:-12,ratio:2,gain:1,sat:.45},faders:{amb:0,verb:15}},
+  {key:'punch',label:'Analog Punch',detail:'Синтезированные короткие ударные и яркие хэты',v:'ander-electro-punch',fx:{low:1,mid:0,high:1,rev:.04,revLen:.45,thr:-14,ratio:2.4,gain:2,sat:.6},faders:{amb:0,verb:25}}]
+};
+function resolveKit(id,key){
+ const genre=KITS.find(k=>k.id===id)||KITS[0], options=KIT_VARIANTS[genre.id];
+ const v=options.find(o=>o.key===key)||options[0];
+ return {...genre,...v,variant:v.key,variantName:v.label,desc:v.detail,mixKey:v.key==='original'?genre.id:genre.id+':'+v.key};
+}
 const GROUPS = [
   {name:'Бочка',   notes:[35,36]},
   {name:'Малый',   notes:[37,38,39,40]},
@@ -848,7 +968,8 @@ let mix;   // settings of the current kit: {lv:{id:%}, mute:{id:bool}, solo:{id:
 let balNode=null, clipOut=null, eqBands=[], sat, makeup, limiter, ctx=null, master, comp, eqLow, eqMid, eqHigh, conv, restBus, ohIn, ohHp, ohOut, ambIn, ambOut;
 const LOW_POWER=(navigator.hardwareConcurrency||4)<=4 || (navigator.deviceMemory||4)<=2;
 const decoded = {};              // sample hash -> AudioBuffer
-let kit = KITS.find(k=>k.id===store.get('kit')) || KITS[0];   // KITS[0] is the default kit
+let genreChoices=(()=>{try{return JSON.parse(store.get('kitVariants1'))||{}}catch(e){return {}}})();
+let kit=resolveKit(store.get('kit'),genreChoices[store.get('kit')]);
 let roomSize = kit.fx.revLen;   // seconds of reverb tail
 
 function b64ToBuf(b64){ const bin=atob(b64); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u.buffer; }
@@ -865,8 +986,8 @@ function pumpDecode(){
 }
 function decodeSample(data){ return new Promise(resolve=>{ decodeQueue.push({data,resolve}); pumpDecode(); }); }
 const pendingDrums=new Map();
-function kitHashes(){ const ns=new Set([...Object.keys(KITDATA.k[kit.v]),...Object.keys(KITDATA.k['0'])]); return new Set([...ns].map(n=>soundFor(+n)[0]?.[0]).filter(Boolean)); }
-function trimDrums(){ const keep=kitHashes(); for(const h of Object.keys(decoded)) if(!keep.has(h)) delete decoded[h]; }
+function kitHashes(target=kit,overrides=sndSel){ const ns=new Set([...Object.keys(KITDATA.k[target.v]),...Object.keys(KITDATA.k['0'])]); return new Set([...ns].flatMap(n=>[soundFor(+n,127,target,overrides)[0]?.[0],soundFor(+n,64,target,overrides)[0]?.[0]]).filter(Boolean)); }
+function trimDrums(){ const keep=new Set([...kitHashes(),...(kitHashes.preloading||[])]); for(const h of Object.keys(decoded)) if(!keep.has(h)) delete decoded[h]; }
 function impulse(sec){
   const sr=ctx.sampleRate, len=Math.floor(sr*sec), ir=ctx.createBuffer(2,len,sr), pre=Math.floor(sr*0.008);
   for(let c=0;c<2;c++){
@@ -982,10 +1103,11 @@ const SLOT_OF={}; Object.entries(SOUNDS).forEach(([k,sl])=>sl.notes.forEach(n=>S
 let sndSel = (()=>{ try{ return JSON.parse(store.get('snd1'))||{}; }catch(e){ return {}; } })();
 const sndOpt = slot => SOUNDS[slot].opts.find(o=>o.id===sndSel[slot]);
 // -> [zone, the note whose natural pitch to play]
-function soundFor(n){
-  const sl=SLOT_OF[n], o=sl && sndOpt(sl);
+function soundFor(n,vel=127,target=kit,overrides=sndSel){
+  const sl=SLOT_OF[n], o=sl && SOUNDS[sl].opts.find(o=>o.id===overrides[sl]);
   if(o){ const src=o.src!=null?o.src:n, z=KITDATA.k[o.v][src]||KITDATA.k['0'][src]; if(z) return [z, src+(o.tune||0)]; }
-  return [zoneFor(n), n];
+  const layer=vel<88 && KITDATA.l?.[target.v]?.[n];
+  return [layer||zoneFor(n,target), n];
 }
 function decodeAll(hashes){
   return Promise.all([...new Set(hashes)].filter(Boolean).map(h=>{
@@ -994,14 +1116,13 @@ function decodeAll(hashes){
     return pendingDrums.get(h);
   }));
 }
-function zoneFor(n){ return (kit.over && kit.over[n] && KITDATA.k[kit.over[n]][n]) || KITDATA.k[kit.v][n] || KITDATA.k['0'][n] || null; }
+function zoneFor(n,target=kit){ return (target.over && target.over[n] && KITDATA.k[target.over[n]][n]) || KITDATA.k[target.v][n] || KITDATA.k['0'][n] || null; }
 async function loadKit(){
   initAudio();
-  const notes = new Set([...Object.keys(KITDATA.k[kit.v]), ...Object.keys(KITDATA.k['0'])]);
-  const todo=[...notes].map(n=>{ const z=soundFor(+n)[0]; return z&&z[0]; }).filter(h=>h && !decoded[h]);
+  const todo=[...kitHashes()].filter(h=>!decoded[h]);
   if(todo.length) setStatus('Загрузка «'+kit.name+'»…');
   await decodeAll(todo); trimDrums();
-  setStatus('Установка: '+kit.name);
+  setStatus('Установка: '+kit.variantName);
 }
 // all cymbals (hats, crashes, rides, china, splash) sit a third lower than the drums by default
 const CYMBAL=new Set([42,44,46,49,51,52,53,55,57,59]), CYMBAL_GAIN=2/3;
@@ -1022,7 +1143,7 @@ function addVoice(n,src,g,when,nodes=[]){
 }
 function hit(n,vel,when,cut){
   if(n<0) return false;
-  const [z,pn]=soundFor(n); if(!z) return false; const buf=decoded[z[0]]; if(!buf) return false;
+  const [z,pn]=soundFor(n,vel); if(!z) return false; const buf=decoded[z[0]]; if(!buf) return false;
   const [,orig,coarse,fine,anchor]=z;
   const src=ctx.createBufferSource(); src.buffer=buf;
   // no two hits alike: a few cents of pitch and a little level drift, like alternating samples
@@ -1048,11 +1169,12 @@ const EQ_PRESETS=[['Ровно',[0,0,0,0,0,0,0,0,0]],['Больше низа',[5
 let eqGain=(()=>{ try{ const a=JSON.parse(store.get('eq1')); return Array.isArray(a)&&a.length===EQ_F.length?a:EQ_F.map(()=>0); }catch(e){ return EQ_F.map(()=>0); } })();
 const eqLabel=f=>f>=1000?(f/1000)+'к':String(f);
 function setEq(i,v){ eqGain[i]=Math.max(-12,Math.min(12,v)); if(eqBands[i]) eqBands[i].gain.setTargetAtTime(eqGain[i],ctx.currentTime,0.02);
-  const l=document.getElementById('eqlv-'+i); if(l) l.textContent=(eqGain[i]>0?'+':'')+eqGain[i]; store.set('eq1',JSON.stringify(eqGain)); eqSummary(); }
+  const l=document.getElementById('eqlv-'+i); if(l) l.textContent=(eqGain[i]>0?'+':'')+eqGain[i]; const f=$('eqStrips').querySelector('[data-i="'+i+'"]'); if(f){ f.value=eqGain[i]; sliderFill(f); } store.set('eq1',JSON.stringify(eqGain)); eqSummary(); }
 function eqSummary(){ const p=EQ_PRESETS.find(([,a])=>a.every((v,i)=>v===eqGain[i])); $('eqSum').textContent=p?p[0]:'Свои настройки'; document.querySelectorAll('#eqPresets button').forEach(b=>b.setAttribute('aria-pressed',!!p&&b.textContent===p[0])); }
 function renderEq(){
   $('eqPresets').innerHTML=EQ_PRESETS.map(([n],i)=>`<button data-p="${i}">${n}</button>`).join('');
-  $('eqStrips').innerHTML=EQ_F.map((f,i)=>`<div class="strip"><span class="lv" id="eqlv-${i}">${(eqGain[i]>0?'+':'')+eqGain[i]}</span><div class="fwrap"><input class="fader" type="range" min="-12" max="12" step="0.5" value="${eqGain[i]}" data-i="${i}" aria-label="${eqLabel(f)} Гц"></div><span class="nm">${eqLabel(f)}</span></div>`).join('');
+  $('eqStrips').innerHTML=EQ_F.map((f,i)=>`<div class="strip"><span class="lv" id="eqlv-${i}">${(eqGain[i]>0?'+':'')+eqGain[i]}</span><div class="fwrap"><input class="fader" type="range" min="-12" max="12" step="0.5" value="${eqGain[i]}" data-i="${i}" aria-orientation="vertical" aria-label="${eqLabel(f)} Гц"></div><span class="nm">${eqLabel(f)}</span></div>`).join('');
+  $('eqStrips').querySelectorAll('.fader').forEach(sliderFill);
   eqSummary();
 }
 /* ---------- player ---------- */
@@ -1094,10 +1216,10 @@ async function play(at){
   const token=++playToken, target=track(); starting=true;
   try{
     initAudio(); if(ctx.state!=='running') await ctx.resume();
-    await Promise.all([loadKit(),loadParts(target)]);
+    await loadKit();
     if(token!==playToken || target!==track()) return;
-    buildM(); applyLevels();
-    if(!list.length && !mlist.length){ showNote('В этой дорожке нет нот на выбранном канале. Выберите другой канал ударных.'); return; }
+    mlist=[]; applyLevels();
+    if(!list.length){ showNote('В этой дорожке нет нот на выбранном канале. Выберите другой канал ударных.'); return; }
     if(startPos>=duration()) startPos=0;
     startCtx=Math.max(ctx.currentTime+0.02, at||ctx.currentTime+0.05); idx=findIdx(startPos); mDone=startPos-1e-6; wrapLen=0; playing=true;
     clearInterval(timer); timer=setInterval(tick,25); tick(); setPlayIcon();
@@ -1124,26 +1246,60 @@ function setPlayIcon(){
   $('eqPlayIcon').innerHTML = $('edPlayIcon').innerHTML = $('stPlayIcon').innerHTML = $('prPlayIcon').innerHTML = $('mixPlayIcon').innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>'; $('mixPlay').setAttribute('aria-label', playing?'Пауза':'Играть'); $('playIcon').innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>'; $('play').setAttribute('aria-label', playing?'Пауза':'Играть'); }
 
 function renderKits(){
-  $('kits').innerHTML = KITS.map(k=>`<button class="kit" data-id="${k.id}" aria-pressed="${k===kit}" title="${k.desc}">${k.name}</button>`).join('');
+  $('kits').innerHTML = KITS.map(k=>{const v=resolveKit(k.id,genreChoices[k.id]);return `<button class="kit" data-id="${k.id}" aria-pressed="${k.id===kit.id}" title="${v.variantName} · удерживайте для выбора" aria-label="${k.name}, ${v.variantName}">${k.name}<span class="kit-caret" aria-hidden="true">⌄</span></button>`;}).join('');
 }
-async function useKit(id){
-  kit=KITS.find(k=>k.id===id); store.set('kit',kit.id); roomSize=kit.fx.revLen; showRoom(); renderKits();
-  fitToKit(); await loadKit(); applyFx();
+let kitSwitchToken=0;
+async function useKit(id,key,full=false){
+  const target=resolveKit(id,key||genreChoices[id]), token=++kitSwitchToken, overrides=full?{}:sndSel;
+  initAudio(); if(ctx.state!=='running') await ctx.resume();
+  if(token!==kitSwitchToken) return false;
+  const hashes=kitHashes(target,overrides); kitHashes.preloading=hashes;
+  setStatus('Загрузка «'+target.variantName+'»…');
+  try{
+    const loaded=await decodeAll([...hashes]);
+    if(token!==kitSwitchToken) return false;
+    if(loaded.some(b=>!b)){setStatus('Не удалось загрузить установку');return false;}
+    kit=target;
+    if(full){sndSel={};store.set('snd1',JSON.stringify(sndSel));}
+    genreChoices[id]=target.variant;store.set('kitVariants1',JSON.stringify(genreChoices)); store.set('kit',kit.id);
+    roomSize=kit.fx.revLen;showRoom();renderKits();
+    if(playing)setSpeed(speed); // cancel future hits on the old buses before switching
+    fitToKit();applyFx();if(playing)tick();setStatus('Установка: '+kit.variantName);return true;
+  }catch(e){if(token===kitSwitchToken)setStatus('Не удалось загрузить установку');return false;}finally{if(token===kitSwitchToken){kitHashes.preloading=null;trimDrums();}}
 }
-$('kits').addEventListener('click', async e=>{
-  const b=e.target.closest('.kit'); if(!b) return;
-  await useKit(b.dataset.id);
-  if(!playing){ hit(36,110,ctx.currentTime+0.01); hit(42,90,ctx.currentTime+0.01); hit(38,110,ctx.currentTime+0.3); hit(42,80,ctx.currentTime+0.3); }
+function auditionKit(){
+  if(!playing){ const t=ctx.currentTime+.025; hit(36,110,t);hit(42,90,t);hit(38,110,t+.28);hit(42,80,t+.28);hit(45,100,t+.48);hit(49,96,t+.68); }
+}
+let kitPickerId=null, kitHold=null, kitDown=null, suppressKitTapUntil=0;
+function renderKitOptions(id){
+  const g=KITS.find(k=>k.id===id), cur=resolveKit(id,genreChoices[id]);
+  $('kitPickerTitle').textContent='Установки · '+g.name;
+  $('kitOptions').innerHTML=KIT_VARIANTS[id].map(v=>`<button class="snd" data-variant="${v.key}" aria-pressed="${v.key===cur.variant}">${v.label}<small>${v.detail}</small></button>`).join('');
+}
+function openKitOptions(id){kitPickerId=id;renderKitOptions(id);sheet('kitSheet',true);}
+function clearKitHold(){clearTimeout(kitHold);kitHold=null;kitDown=null;}
+$('kits').addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.kit');if(!b||e.button!==0)return;clearKitHold();suppressKitTapUntil=0;
+  kitDown={id:b.dataset.id,x:e.clientX,y:e.clientY,p:e.pointerId};
+  kitHold=setTimeout(()=>{if(!kitDown)return;suppressKitTapUntil=Date.now()+1200;openKitOptions(kitDown.id);if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){};},500);
 });
+$('kits').addEventListener('pointermove',e=>{if(kitDown&&Math.hypot(e.clientX-kitDown.x,e.clientY-kitDown.y)>12)clearKitHold();});
+['pointerup','pointercancel','pointerleave'].forEach(t=>$('kits').addEventListener(t,clearKitHold));
+$('kits').addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('.kit');if(b&&e.button===2){clearKitHold();suppressKitTapUntil=Date.now()+1200;openKitOptions(b.dataset.id);}});
+$('kits').addEventListener('keydown',e=>{const b=e.target.closest('.kit');if(b&&(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')||e.key==='ArrowDown')){e.preventDefault();openKitOptions(b.dataset.id);}});
+$('kits').addEventListener('click',async e=>{
+  const b=e.target.closest('.kit');if(!b||Date.now()<suppressKitTapUntil)return;
+  if(await useKit(b.dataset.id))auditionKit();
+});
+$('kitOptions').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-variant]');if(!b||!kitPickerId)return;
+  const id=kitPickerId;
+  if(await useKit(id,b.dataset.variant,true)){if(kitPickerId===id)renderKitOptions(id);auditionKit();}
+});
+$('kitPickerClose').addEventListener('click',()=>sheet('kitSheet',false));
 
 $('pads').innerHTML = GROUPS.map((g,i)=>`<button class="pad" data-g="${i}">${g.name}</button>`).join('');
-// square pads, as big as the free space allows
-function fitPads(){ const sec=document.querySelector('.padsec'), W=sec.clientWidth, H=sec.clientHeight-$('studioOpen').offsetHeight-8;
-  // 4×2 or, on a tall screen with room to spare, 2×4: whichever gives the bigger square pads
-  const wide=Math.min((W-18)/4,(H-6)/2), tall=Math.min((W-6)/2,(H-18)/4), cols=tall>wide*1.08?2:4;
-  $('pads').style.setProperty('--cols', cols);
-  $('pads').style.setProperty('--ps', Math.max(52, Math.floor(cols===2?tall:wide))+'px'); }
-window.addEventListener('resize', fitPads); requestAnimationFrame(fitPads); setTimeout(fitPads,300);
+// Compact pads use CSS grid sizing; no Studio button is required.
 
 const PAD_NOTE=[36,38,42,45,49,51,63,56];
 let sndSlot=null;
@@ -1238,7 +1394,7 @@ function trackRow(t,i){
     if(t.chan===undefined){ const d=findDrumChannel(t); t.chan=d.ch; t.autoChan=d.auto; } const n=t.events.filter(e=>e.ch===t.chan && e.n>=0).length; const d=t.events.length?t.events[t.events.length-1].t:0;
     return `<li class="track${i===cur?' sel':''}"><button class="pick" data-i="${i}"><span class="t1"></span><span class="t2">${fmt(d)} · ${t.bpm} BPM · ${n} ударов${t.dirty?' <span class="unsaved">· не сохранено</span>':''}</span></button>${t.demo?'':`<button class="rm" data-rm="${i}" aria-label="Убрать">×</button>`}</li>`;
 }
-function select(i){ stop(); cur=Math.max(0,Math.min(i,tracks.length-1)); trimInstCache(); $('curName').textContent=track().name; renderChannels(); renderTracks(); render(); if(typeof buildM==='function'){ buildM(); applyLevels(); renderStudio(); } }
+function select(i){ stop(); cur=Math.max(0,Math.min(i,tracks.length-1)); trimInstCache(); $('curName').textContent=track().name; renderChannels(); renderTracks(); render(); if(typeof buildM==='function'){ mlist=[]; applyLevels(); } }
 $('tracks').addEventListener('click',e=>{
   const fb=e.target.closest('[data-fold]'); if(fb){ const g=fb.dataset.fold; const was=openFolders.has(g); openFolders.clear(); if(!was) openFolders.add(g); renderTracks(); const h=$('tracks').querySelector(`[data-fold="${g}"]`); if(h) h.scrollIntoView({block:'start'}); return; }
   const rm=e.target.closest('[data-rm]'); if(rm){ const i=+rm.dataset.rm;
@@ -1346,7 +1502,7 @@ let seeking=false;
 $('seek').addEventListener('input',()=>{ seeking=true; $('time').textContent=fmt($('seek').value/1000*duration())+' / '+fmt(duration()); });
 $('seek').addEventListener('change',()=>{ seeking=false; seekTo($('seek').value/1000*duration()); });
 $('tempo').addEventListener('input',()=>{ $('tempoOut').textContent=$('tempo').value+'%'; setSpeed($('tempo').value/100); });
-function setVol(v){ $('vol').value=v; $('volOut').textContent=v+'%'; const mf=$('fader-m'); if(mf){ mf.value=v; $('lv-m').textContent=v+'%'; } if(master) master.gain.value=v/100; store.set('vol',v); }
+function setVol(v){ $('vol').value=v; sliderFill($('vol')); $('volOut').textContent=v+'%'; const mf=$('fader-m'); if(mf){ mf.value=v; $('lv-m').textContent=v+'%'; } if(master) master.gain.value=v/100; store.set('vol',v); }
 $('vol').addEventListener('input',()=>setVol(+$('vol').value));
 
 /* ---------- mixer ---------- */
@@ -1358,7 +1514,7 @@ function setupMix(){
   if(!chans.some(c=>c.notes==='rest') && [...used].some(n=>!claimed(n))) chans.splice(chans.findIndex(c=>!c.notes) < 0 ? chans.length : chans.findIndex(c=>!c.notes), 0, {...PERC, auto:true});
   noteChan = {}; const rest = chans.find(c=>c.notes==='rest');
   for(let n=27;n<=87;n++){ const c=chans.find(c=>Array.isArray(c.notes) && c.notes.includes(n)) || rest; if(c) noteChan[n]=c.id; }
-  const saved = mixAll[kit.id] || {};
+  const saved = mixAll[kit.mixKey||kit.id] || {};
   mix = {lv:{}, mute:{}, solo:{}};
   chans.forEach(c=>{ mix.lv[c.id] = saved.lv && saved.lv[c.id]!=null ? saved.lv[c.id] : faderDefault(c.id); mix.mute[c.id]=!!(saved.mute&&saved.mute[c.id]); mix.solo[c.id]=!!(saved.solo&&saved.solo[c.id]); });
   usedCh = new Set([...used].map(n=>noteChan[n]).filter(Boolean));
@@ -1379,7 +1535,7 @@ function applyMix(){
     const st=document.querySelector(`.strip[data-ch="${c.id}"]`); if(st) st.classList.toggle('off',!on);
   });
   if(ctx){ if(!ohOn) set(ohOut,0); if(!ambOn) set(ambOut,0); set(restBus, anySolo?0:1); }
-  mixAll[kit.id]=mix; store.set('mix5',JSON.stringify(mixAll));
+  mixAll[kit.mixKey||kit.id]=mix; store.set('mix5',JSON.stringify(mixAll));
 }
 function renderMixer(){
   const strip=(id,name,v,cls)=>`<div class="strip${cls}" data-ch="${id}">
@@ -1409,7 +1565,7 @@ $('strips').addEventListener('dblclick',e=>{   // double-tap a fader to reset it
 });
 function mixTitle(){
   const st=$('strips'), idle=chans.filter(c=>usedCh.size && !usedCh.has(c.id)).length;
-  $('mixKit').textContent = kit.name+' · '+chans.length+' каналов';
+  $('mixKit').textContent = kit.variantName+' · '+chans.length+' каналов';
   $('hintIdle').hidden=!idle; $('hintIdleN').textContent=idle;
 }
 let openSheet=null;
@@ -1427,7 +1583,7 @@ $('mixOpen').addEventListener('click',()=>{ initAudio(); openMixer(true); });
 $('mixClose').addEventListener('click',()=>openMixer(false));
 $('mixBack').addEventListener('click',()=>{ if(openSheet) sheet(openSheet,false); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(ed.open) closeEditor(); else if(openSheet) sheet(openSheet,false); } });
-$('mixReset').addEventListener('click',()=>{ delete mixAll[kit.id]; setupMix(); setVol(80); setRoom(kit.fx.revLen); renderMixer(); });
+$('mixReset').addEventListener('click',()=>{ delete mixAll[kit.mixKey||kit.id]; setupMix(); setVol(80); setRoom(kit.fx.revLen); renderMixer(); });
 // room knob = size of the room (reverb length 0.3–3 s); the Ambience fader sets how loud it is
 const ROOM_MIN=0.3, ROOM_MAX=3;
 const roomPct = () => (roomSize-ROOM_MIN)/(ROOM_MAX-ROOM_MIN)*100;
@@ -1727,6 +1883,7 @@ $('edExport').addEventListener('click',()=>{
 function render(){
   const d=duration(), p=Math.min(pos(),d);
   if(!seeking){ $('seek').value = d? Math.round(p/d*1000):0; $('time').textContent=fmt(p)+' / '+fmt(d); }
+  if(typeof rollRender==='function' && typeof rollState!=='undefined'){sliderFill($('seek'));sliderFill($('tempo'));sliderFill($('vol'));rollRender(seeking?Number($('seek').value)/1000*d:p,d);}
 }
 const pads=[...document.querySelectorAll('.pad')], padOff=new Array(pads.length).fill(0);
 let lastFrame=0;
@@ -1739,11 +1896,12 @@ function frame(ts){
   }
   if(playing && !$('studio').hidden && !pr.open && !ed.open) drawLanes(false);
   if(playing && pr.open){ const sc=$('prScroll'), px=pos()/prStep()*pr.cell; if(px>sc.scrollLeft+sc.clientWidth-40) sc.scrollLeft=px-40; else if(px<sc.scrollLeft) sc.scrollLeft=Math.max(0,px-40); prDraw(); }
+  if(!playing && (rollState.list!==list || rollState.duration!==duration())) render();
   if(playing){ render(); if(ed.open){ const sc=$('edScroll'), px=pos()/edStep()*ed.cell; if(px>sc.scrollLeft+sc.clientWidth-40) sc.scrollLeft=px-40; edDraw(); } }
 }
 // Android back button: close the open panel first; returns false when there is nothing to close
 $('eqOpen').addEventListener('click',()=>{ initAudio(); renderEq(); sheet('eqSheet',true);
-  const f=$('eqStrips').querySelector('.fader'); if(f && f.offsetHeight < f.offsetWidth) $('eqSheet').classList.add('rotfb'); $('eqClose').focus(); });
+  $('eqClose').focus(); });
 $('eqClose').addEventListener('click',()=>{ sheet('eqSheet',false); $('eqOpen').focus(); });
 $('eqReset').addEventListener('click',()=>{ EQ_F.forEach((_,i)=>setEq(i,0)); renderEq(); });
 $('eqPresets').addEventListener('click',e=>{ const b=e.target.closest('[data-p]'); if(!b) return; EQ_PRESETS[+b.dataset.p][1].forEach((v,i)=>setEq(i,v)); renderEq(); });
@@ -1803,7 +1961,7 @@ const loadParts = (t=track()) => Promise.all([...new Set((t.parts||[]).filter(p=
 function instOut(){ if(!instBus){ instBus=ctx.createGain(); instBus.connect(eqBands[0]||master); } return instBus; }
 function anySolo(){ const t=track(); return !!t.dsolo || (t.parts||[]).some(p=>p.solo); }
 function partLevel(p,solo=anySolo()){ return (p.mute || (solo && !p.solo)) ? 0 : (p.vol??0.8); }
-function drumLevel(solo=anySolo()){ const t=track(); return (t.dmute || (solo && !t.dsolo)) ? 0 : (t.dvol??1); }
+function drumLevel(){ return 1; } // Main drum-only player has no hidden Studio mix states.
 function stopOneVoice(v,at=ctx.currentTime){
   at=Math.max(at,ctx.currentTime); if(v.cutAt!==undefined && v.cutAt<=at) return; v.cutAt=at; v.end=Math.min(v.end,at+0.025);
   try{ const g=v.g.gain; if(at<=v.when){ v.src.stop(Math.max(ctx.currentTime,at)); }
@@ -1976,9 +2134,9 @@ function drawLanes(force=true){
     if(drag && drag.to===row){ const sn=rowNotes(t,drag.s.row).filter(m=>m.t>=drag.s.a-1e-6&&m.t<drag.s.b-1e-6); c.fillStyle='rgba(255,255,255,.08)'; c.fillRect(X(drag.s.a+drag.dt,w),0,W(drag.s.b-drag.s.a,w),h); if(rowKind(row)===rowKind(drag.s.row)){ const tmp=row<0?null:t.parts[row]; draw(sn,drag.dt,0.8); } }
   });
 }
-function openStudio(){ initAudio(); $('studio').hidden=false; edFullscreen(true); st.sel=null; stClamp(); stRowH(); renderStudio(); }
-function closeStudio(){ kbAllOff(); st.armed=null; st.recLive=false; if(countT) cancelCount(); $('studio').hidden=true; edFullscreen(false); $('studioOpen').focus(); }
-$('studioOpen').addEventListener('click',openStudio);
+function openStudio(){ /* Studio is not available in the drum-only UI. */ }
+function closeStudio(){ kbAllOff(); st.armed=null; st.recLive=false; if(countT) cancelCount(); $('studio').hidden=true; edFullscreen(false); $('play').focus(); }
+
 $('stClose').addEventListener('click',closeStudio);
 $('stPlay').addEventListener('click',()=> (playing||starting)?pause():play());
 $('stStop').addEventListener('click',()=>{ stop(); drawLanes(); });
@@ -2186,12 +2344,12 @@ function openInstSheet(cat, i){
 }
 function openKitSheet(){
   stPick={cat:'drums'}; $('instTitle').textContent='Барабанная установка';
-  $('insts').innerHTML=KITS.map(k=>`<button class="snd" data-kit="${k.id}" aria-pressed="${k===kit}">${k.name}<small>${k.desc||''}</small></button>`).join('');
+  $('insts').innerHTML=KITS.map(k=>`<button class="snd" data-kit="${k.id}" aria-pressed="${k.id===kit.id}">${k.name}<small>${k.desc||''}</small></button>`).join('');
   sheet('instSheet',true);
 }
 $('insts').addEventListener('click', async e=>{
   const b=e.target.closest('.snd'); if(!b) return;
-  if(b.dataset.kit){ await useKit(b.dataset.kit); if(!playing){ hit(36,110,ctx.currentTime+0.01); hit(38,110,ctx.currentTime+0.3); } }
+  if(b.dataset.kit){ if(await useKit(b.dataset.kit))auditionKit(); }
   else {
     const id=b.dataset.inst, target=track(), pick=stPick; if(!pick||pick.busy) return; pick.busy=true;
     try{ await loadInst(id); }finally{ pick.busy=false; }
@@ -2308,6 +2466,49 @@ $('prQuant').addEventListener('click',()=>{ const st=prStep(); prPush(); pr.p.no
 $('prClear').addEventListener('click',()=>{ const b=$('prClear'); if(!b.classList.contains('arm')){ b.classList.add('arm'); b.textContent='Точно?'; setTimeout(()=>{ b.classList.remove('arm'); b.textContent='Очистить'; },2500); return; } b.classList.remove('arm'); b.textContent='Очистить'; prPush(); pr.p.notes=[]; prCommit(); });
 window.addEventListener('resize',()=>{ if(pr.open) prLayout(); });
 [['stInfoBtn','stHint'],['prInfo','prHint']].forEach(([b,h])=>$(b).addEventListener('click',()=>{ $(h).hidden=!$(h).hidden; $(b).setAttribute('aria-expanded',!$(h).hidden); setTimeout(()=>{ drawLanes(); prDraw(); }); }));
+
+/* Read-only drum MIDI piano roll. Draw only when page, channel, notes or size change. */
+const rollColors=['#ff7a45','#ffc53d','#7bd65a','#36cfc9','#4aa8ff','#9b6bff','#ff5fae','#ffa940'];
+const rollLabels=['Бочка','Малый','Хай-хэт','Томы','Крэш','Райд','Перк.','Ковбелл'];
+const rollState={list:null,start:-1,end:-1,width:0,height:0,ratio:0,beat:0,stamp:'',page:0};
+const rollGrid=$('rollGrid'), rollCanvas=$('rollCanvas'), rollCursor=$('rollCursor');
+$('rollLabels').innerHTML='<span>ТАКТ</span>'+rollLabels.map((n,i)=>'<span><i style="--note-color:'+rollColors[i]+'"></i>'+n+'</span>').join('');
+function lowerRollBound(notes,t){let l=0,r=notes.length;while(l<r){const m=(l+r)>>>1;if(notes[m].t<t)l=m+1;else r=m;}return l;}
+function rollRender(p=pos(),d=duration()){
+ const width=rollGrid.clientWidth,height=rollGrid.clientHeight;if(width<1||height<20)return;rollState.duration=d;
+ const beat=60/(track().bpm||120), bar=beat*4, windowLen=bar*4;
+ const page=Math.max(0,Math.floor(Math.min(Math.max(0,p),Math.max(0,d-0.00001))/windowLen)), start=page*windowLen,end=start+windowLen;
+ const ratio=Math.min(2,window.devicePixelRatio||1);
+ const redraw=rollState.list!==list||rollState.start!==start||rollState.width!==width||rollState.height!==height||rollState.ratio!==ratio||rollState.beat!==beat;
+ if(redraw){
+  Object.assign(rollState,{list,start,end,width,height,ratio,beat,page});
+  const cw=Math.round(width*ratio),ch=Math.round(height*ratio);if(rollCanvas.width!==cw)rollCanvas.width=cw;if(rollCanvas.height!==ch)rollCanvas.height=ch;
+  const c=rollCanvas.getContext('2d');if(!c)return;c.setTransform(ratio,0,0,ratio,0,0);
+  const ruler=16,lane=(height-ruler)/8, X=t=>(t-start)/windowLen*width;
+  c.fillStyle='#111215';c.fillRect(0,0,width,height);
+  for(let i=0;i<8;i++){if(i%2===0){c.fillStyle='#1b1b20';c.fillRect(0,ruler+i*lane,width,lane);}c.fillStyle='#303139';c.fillRect(0,ruler+(i+1)*lane-1,width,0.6);}
+  c.fillStyle='#24242a';c.fillRect(0,0,width,ruler);
+  for(let i=0;i<=64;i++){const x=i*width/64;c.fillStyle=i%16===0?'#60616a':i%4===0?'#3b3d45':'#25272d';c.fillRect(x,i%16===0?0:ruler,i%16===0?1:0.6,height);}
+  c.font='9px sans-serif';c.fillStyle='#afb0b8';for(let i=0;i<4;i++)c.fillText(String(page*4+i+1),i*width/4+3,11);
+  // Notes are already sorted by score time; use binary search, then only draw this visible four-bar window.
+  for(let i=lowerRollBound(list,start);i<list.length&&list[i].t<end;i++){
+   const n=list[i];if(n.n<0)continue;const g=noteGroup(n.n),x=X(n.t),y=ruler+g*lane+1.2;
+   c.globalAlpha=Math.max(.40,Math.min(1,(n.v||100)/110));c.fillStyle=rollColors[g];
+   c.fillRect(x,y,Math.max(2,Math.min(width/64*0.78,width-x)),Math.max(2,lane-2.4));
+  }
+  c.globalAlpha=1;
+  $('rollRange').textContent='Такты '+(page*4+1)+'–'+(page*4+4);
+ }
+ const x=Math.max(0,Math.min(width-1,(p-start)/(end-start)*width));
+ rollCursor.style.transform='translateX('+x.toFixed(1)+'px)';
+ const stamp=fmt(p)+' / '+fmt(d);if(stamp!==rollState.stamp){rollState.stamp=stamp;rollGrid.setAttribute('aria-label','MIDI-ноты ударных, '+stamp+'. Нажмите на сетку для перехода по времени.');}
+}
+function sliderFill(input){const v=(Number(input.value)-Number(input.min))/(Number(input.max)-Number(input.min))*100;const s=v.toFixed(1)+'%';if(input.style.getPropertyValue('--fill')!==s)input.style.setProperty('--fill',s);}
+['seek','tempo','vol'].forEach(id=>{const el=$(id);el.addEventListener('input',()=>{sliderFill(el);if(id==='seek')rollRender(Number(el.value)/1000*duration());});sliderFill(el);});
+rollGrid.addEventListener('click',e=>{const r=rollGrid.getBoundingClientRect();const f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));seekTo(Math.min(duration(),rollState.start+f*(rollState.end-rollState.start)));});
+rollGrid.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seekTo(pos()+(e.key==='ArrowLeft'?-1:1)*60/(track().bpm||120));}});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>rollRender(seeking?Number($('seek').value)/1000*duration():pos())).observe(rollGrid);
+window.addEventListener('resize',()=>rollRender());
 
 setupMix(); renderKits(); showRoom(); renderMixer(); select(0); requestAnimationFrame(frame);
 loadKit().catch(()=>setStatus('Нажмите «Играть»'));

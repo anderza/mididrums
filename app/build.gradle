@@ -11,8 +11,8 @@ android {
         minSdk 24
         targetSdk 34
         // every CI build gets a higher number so Android installs it as an update
-        // Version 1.35 is the imported stable performance baseline; future CI runs increment it.
-        def buildMinor = Math.max(35, (System.getenv('GITHUB_RUN_NUMBER') ?: '29').toInteger() + 6)
+        // Version 1.45 imports the approved Multi Kit release; subsequent CI builds increment it.
+        def buildMinor = Math.max(45, (System.getenv('GITHUB_RUN_NUMBER') ?: '35').toInteger() + 10)
         versionCode(100 + buildMinor)
         versionName('1.' + buildMinor)
     }

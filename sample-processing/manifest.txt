@@ -1,0 +1,4 @@
+Source repo: https://github.com/backmeupplz/drumkit-kits/tree/main/avl-black-pearl
+Hard recordings: 35,36,37,38,40,41,42,43,44,45,46,47,48,49,51,53,55,57,59 (_v5.wav).
+Medium recordings: 36,38,40,42,45,49,51 (_v3.wav).
+Aliases: 50 from 48, 52 from 55, transposed by MIDI note.
