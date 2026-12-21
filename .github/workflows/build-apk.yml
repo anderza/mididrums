@@ -26,6 +26,9 @@ jobs:
       - name: Build player page
         run: python3 web/build.py
 
+      - name: Install canvas test dependency
+        run: npm install --no-save --no-package-lock --ignore-scripts @napi-rs/canvas@0.1.100
+
       - name: Audio and studio regression tests
         run: |
           node tests/audio-engine.test.cjs
