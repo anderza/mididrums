@@ -460,6 +460,28 @@ h1{color:var(--fg);font-weight:600;letter-spacing:.04em;font-size:22px}
 .kit-options{grid-template-columns:1fr}
 .kit-options .snd{min-height:52px}
 .kit-options .snd[aria-pressed="true"]{border-color:#ed8737;color:#ed8737;box-shadow:inset 0 0 0 1px #ed8737}
+
+/* Ander fullscreen pad layout: the pad area absorbs spare screen height. */
+@media (orientation:portrait), (min-height:561px){
+ .app{justify-content:flex-start;min-height:100vh;min-height:100dvh;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+ .app>header,.app>section:not(.padsec){flex:0 0 auto}
+ .app>.padsec{flex:1 1 0;min-height:min-content}
+ .app>.padsec>.pads{flex:1 1 0;min-height:96px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(45px,1fr));grid-auto-rows:minmax(45px,1fr)}
+ .app>.padsec>.roll-panel{flex:0 0 auto}
+ .pads>.pad{min-height:0;min-width:0;height:100%;width:100%}
+}
+/* Tall phones: 3 + 3 + 2 centered pads instead of stretching 4x2 into rectangles. */
+@media (orientation:portrait) and (min-height:760px) and (max-aspect-ratio: 9/17){
+ .app>.padsec>.pads{min-height:174px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(54px,1fr));grid-auto-rows:minmax(54px,1fr)}
+ .app>.padsec>.pads>.pad{grid-column:span 2}
+ .app>.padsec>.pads>.pad:nth-child(7){grid-column:2/span 2}
+ .app>.padsec>.pads>.pad:nth-child(8){grid-column:4/span 2}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .app>.padsec{justify-content:stretch}
+ .app>.padsec>.pads{flex:1 1 0;min-height:0;grid-template-rows:repeat(2,minmax(38px,1fr));grid-auto-rows:minmax(38px,1fr)}
+ .app>.padsec>.roll-panel{flex:0 0 auto}
+}
 </style>
 
 <div class="app">
@@ -472,10 +494,10 @@ h1{color:var(--fg);font-weight:600;letter-spacing:.04em;font-size:22px}
   </header>
 
   <div class="about" id="about" hidden>
-    <p><b>Акустические установки Pearl / Ludwig:</b> Ander Live Rock, Modern Metal, Punk, Pop и их варианты (Black Pearl / Red Zeppelin) — обработанные сэмплы AVL Drumkits, Glen MacArthur (2015), <a href="https://www.bandshed.net/avldrumkits/">источник</a>; сэмплы распространяются по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Изменения: обрезка, EQ, огибающая, нормализация и MP3-кодирование. Записи из <a href="https://github.com/backmeupplz/drumkit-kits">drumkit-kits</a> и <a href="https://github.com/studiorack/avl-drumkits">avl-drumkits</a>. Модерн: короткий синтезированный акцент в бочке и малом.</p>
+    <p><b>Акустические установки Pearl / Ludwig:</b> Ander Live Rock, Modern Metal, Punk, Pop и их варианты (Black Pearl / Red Zeppelin) — обработанные сэмплы AVL Drumkits, Glen MacArthur (2015), <a href="https://www.bandshed.net/avldrumkits/">источник</a>; сэмплы распространяются по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Изменения: обрезка, EQ, огибающая, нормализация и MP3-кодирование. Записи из <a href="https://github.com/backmeupplz/drumkit-kits">drumkit-kits</a> и <a href="https://github.com/studiorack/avl-drumkits">avl-drumkits</a>. Модерн: короткий синтезированный акцент в бочке и малом. Новые варианты также используют записи AVL с уровнями удара 2 и 4; гибридные наборы объединяют Pearl и Ludwig.</p>
     <b>Пресеты</b>: удерживайте жанровую кнопку, чтобы выбрать и прослушать установку; выбор запоминается отдельно для каждого жанра. <b>Пэды</b>: нажатие играет звук. Долгое нажатие на «Бочка», «Малый», «Томы», «Крэш» или «Райд» открывает выбор звука.
     <b>Часы</b>: отсчёт 1, 2, 3 в темпе дорожки, на следующую долю трек начинает играть. Нажмите ещё раз, чтобы отменить отсчёт.
-    <b>EQ</b>: эквалайзер на весь звук. <b>Красная кнопка</b>: запись с пэдов. Если трек играет, удары записываются прямо в него поверх его нот; если стоит, получается новая дорожка. Второе нажатие сохраняет. Играются ноты ударных по стандарту General MIDI (обычно 10-й канал). Сэмплы: FluidR3 GM, лицензия MIT. Работает без интернета, в приложении играет и в фоне. Версия 35. <b>Крутилка Л/П</b>: баланс влево-вправо, двойное нажатие возвращает в центр.
+    <b>EQ</b>: эквалайзер на весь звук. <b>Красная кнопка</b>: запись с пэдов. Если трек играет, удары записываются прямо в него поверх его нот; если стоит, получается новая дорожка. Второе нажатие сохраняет. Играются ноты ударных по стандарту General MIDI (обычно 10-й канал). Сэмплы: FluidR3 GM, лицензия MIT. Работает без интернета, в приложении играет и в фоне. Версия 1.46. <b>Крутилка Л/П</b>: баланс влево-вправо, двойное нажатие возвращает в центр.
   </div>
 
   <section>
@@ -700,29 +722,41 @@ const KITS = [
 // Genres are buttons; variants are entire sample banks. Existing Rock / Modern defaults remain exact.
 const KIT_VARIANTS = {
  std:[
-  {key:'original',label:'General MIDI',detail:'Прежняя универсальная установка'},
   {key:'pearl',label:'Pearl Studio',detail:'Акустическая Pearl — ровная атака',v:'ander-pop-pearl',fx:{low:0,mid:-0.5,high:0,rev:0.09,revLen:.8,thr:-13,ratio:1.8,gain:2,sat:.5},faders:{amb:40,verb:50,oh:65}},
-  {key:'ludwig',label:'Ludwig Studio',detail:'Акустическая Ludwig / Pork Pie — мягкий объём',v:'ander-pop-ludwig',fx:{low:1,mid:-.5,high:0,rev:.1,revLen:.9,thr:-13,ratio:1.9,gain:2,sat:.5},faders:{amb:45,verb:50,oh:65}}],
+  {key:'ludwig',label:'Ludwig Studio',detail:'Акустическая Ludwig / Pork Pie — мягкий объём',v:'ander-pop-ludwig',fx:{low:1,mid:-.5,high:0,rev:.1,revLen:.9,thr:-13,ratio:1.9,gain:2,sat:.5},faders:{amb:45,verb:50,oh:65}},
+  {"key":"natural","label":"AVL Natural Room","detail":"Гибрид Pearl + Ludwig, естественная открытая акустика","v":"ander-std-natural","fx":{"low":0,"mid":0,"high":0,"rev":0.1,"revLen":0.85,"thr":-14,"ratio":1.8,"gain":1.8,"sat":0.4},"faders":{"amb":40,"verb":50,"oh":65}},
+  {"key":"compact","label":"Pearl Compact","detail":"Небольшая сухая установка, высокие томы и короткий малый","v":"ander-std-compact","fx":{"low":0,"mid":-0.8,"high":1,"rev":0.025,"revLen":0.4,"thr":-15,"ratio":2,"gain":2,"sat":0.4},"faders":{"amb":12,"verb":18,"oh":55}},
+  {"key":"vintage","label":"AVL Warm Vintage","detail":"Низкая настройка, мягкий верх, тёплый объём","v":"ander-std-vintage","fx":{"low":1.5,"mid":-0.5,"high":-1,"rev":0.1,"revLen":0.9,"thr":-14,"ratio":1.8,"gain":2,"sat":0.55},"faders":{"amb":35,"verb":55,"oh":60}}],
  rock:[
   {key:'original',label:'Pearl Live Rock',detail:'Утверждённый Ander Live Rock — как в 1.44'},
   {key:'ludwig',label:'Ludwig Classic Rock',detail:'Ludwig / Pork Pie — тёплая открытая установка',v:'ander-pop-ludwig',fx:{low:2,mid:-.5,high:1,rev:.18,revLen:1.25,thr:-13,ratio:2,gain:2,sat:.8},faders:{amb:70,verb:70,oh:75}},
-  {key:'power',label:'Power Rock GM',detail:'Прежняя мощная установка MIDI',v:'16',fx:{low:3,mid:-1,high:1,rev:.13,revLen:1,thr:-15,ratio:2.4,gain:5,sat:.8}}],
+  {"key":"arena","label":"Ludwig Arena","detail":"Большая бочка и глубокие томы, открытый зал","v":"ander-rock-arena","fx":{"low":2,"mid":-0.8,"high":1,"rev":0.2,"revLen":1.35,"thr":-15,"ratio":2.5,"gain":2,"sat":0.7},"faders":{"amb":75,"verb":80,"oh":70}},
+  {"key":"garage","label":"AVL Garage Rock","detail":"Живой грязноватый малый и резкая атака","v":"ander-rock-garage","fx":{"low":1,"mid":1,"high":0,"rev":0.04,"revLen":0.45,"thr":-16,"ratio":2.7,"gain":2,"sat":0.95},"faders":{"amb":18,"verb":25,"oh":55}},
+  {"key":"hard","label":"AVL Hard Rock","detail":"Массивный корпус бочки, резкий малый и плотные томы","v":"ander-rock-hard","fx":{"low":2,"mid":-1,"high":1.2,"rev":0.1,"revLen":0.7,"thr":-17,"ratio":2.8,"gain":2,"sat":0.7},"faders":{"amb":35,"verb":45,"oh":65}}],
  punk:[
   {key:'pearl',label:'Pearl Punk Attack',detail:'Плотный акустический панк, жёсткая атака',v:'ander-punk-pearl',fx:{low:1,mid:1,high:.5,rev:.035,revLen:.45,thr:-16,ratio:2.7,gain:2,sat:.8},faders:{amb:10,verb:20,oh:55}},
   {key:'ludwig',label:'Ludwig Skate Punk',detail:'Быстрые короткие удары и звонкий малый',v:'ander-punk-ludwig',fx:{low:1,mid:1,high:1.5,rev:.025,revLen:.40,thr:-15,ratio:2.5,gain:2,sat:.75},faders:{amb:10,verb:15,oh:58}},
-  {key:'original',label:'Punk Classic GM',detail:'Прежний басовый панк-пресет'}],
+  {"key":"hardcore","label":"AVL Hardcore","detail":"Очень короткие быстрые удары, высокий сухой малый","v":"ander-punk-hardcore","fx":{"low":0.5,"mid":1.5,"high":1.5,"rev":0.018,"revLen":0.35,"thr":-17,"ratio":3,"gain":2,"sat":0.9},"faders":{"amb":5,"verb":12,"oh":55}},
+  {"key":"melodic","label":"AVL Melodic Punk","detail":"Плотная бочка, более открытые томы и яркие тарелки","v":"ander-punk-melodic","fx":{"low":1,"mid":-0.5,"high":1.2,"rev":0.055,"revLen":0.6,"thr":-15,"ratio":2.3,"gain":2,"sat":0.6},"faders":{"amb":28,"verb":35,"oh":65}},
+  {"key":"basement","label":"Pearl Basement","detail":"Низкая настройка, шероховатый гаражный звук","v":"ander-punk-basement","fx":{"low":2,"mid":1,"high":-1.5,"rev":0.045,"revLen":0.5,"thr":-17,"ratio":3,"gain":2,"sat":0.95},"faders":{"amb":15,"verb":25,"oh":55}}],
  modern:[
   {key:'original',label:'Ludwig Modern Metal',detail:'Утверждённый Modern Metal — как в 1.44'},
   {key:'pearl',label:'Pearl Modern Punch',detail:'Pearl — более глубокая бочка, короткий малый',v:'ander-modern-pearl',fx:{low:2,mid:-2,high:2,rev:.025,revLen:.4,thr:-17,ratio:3.2,gain:3,sat:.6},faders:{amb:12,verb:15,oh:55}},
-  {key:'tight',label:'Modern Tight GM',detail:'Сухой компактный набор MIDI',v:'11',fx:{low:1,mid:-2,high:2,rev:.04,revLen:.45,thr:-17,ratio:3,gain:4,sat:.6},faders:{amb:15,verb:25,oh:55}}],
+  {"key":"djent","label":"AVL Djent","detail":"Низкая короткая бочка, высокий малый, резкая атака","v":"ander-modern-djent","fx":{"low":2,"mid":-2,"high":2,"rev":0.015,"revLen":0.32,"thr":-18,"ratio":3.6,"gain":3,"sat":0.7},"faders":{"amb":8,"verb":10,"oh":55}},
+  {"key":"progressive","label":"AVL Progressive","detail":"Чёткие высокие томы, акустический объём, яркая атака","v":"ander-modern-progressive","fx":{"low":1,"mid":-1,"high":1.8,"rev":0.04,"revLen":0.55,"thr":-16,"ratio":2.8,"gain":2.5,"sat":0.55},"faders":{"amb":18,"verb":25,"oh":62}},
+  {"key":"industrial","label":"AVL Industrial Metal","detail":"Утяжелённые низкие барабаны с агрессивной атакой","v":"ander-modern-industrial","fx":{"low":2.5,"mid":-1.8,"high":1,"rev":0.012,"revLen":0.3,"thr":-18,"ratio":3.6,"gain":3,"sat":0.9},"faders":{"amb":5,"verb":8,"oh":55}}],
  pop:[
   {key:'ludwig',label:'Ludwig Pop Studio',detail:'Мягкий акустический поп-рок, чистый малый',v:'ander-pop-ludwig',fx:{low:1,mid:-1,high:1,rev:.13,revLen:1.15,thr:-14,ratio:2,gain:2,sat:.45},faders:{amb:50,verb:65,oh:65}},
   {key:'pearl',label:'Pearl Pop Bright',detail:'Чистый яркий студийный поп-рок',v:'ander-pop-pearl',fx:{low:0,mid:-.5,high:2,rev:.10,revLen:.85,thr:-14,ratio:2.1,gain:2,sat:.45},faders:{amb:40,verb:55,oh:65}},
-  {key:'original',label:'Pop Classic GM',detail:'Прежняя студийная установка MIDI'}],
+  {"key":"radio","label":"AVL Radio Pop","detail":"Ровная плотная бочка, чистый малый, студийная обработка","v":"ander-pop-radio","fx":{"low":1,"mid":-0.5,"high":1.5,"rev":0.1,"revLen":0.85,"thr":-15,"ratio":2.2,"gain":2,"sat":0.45},"faders":{"amb":38,"verb":50,"oh":65}},
+  {"key":"indie","label":"AVL Indie Pop","detail":"Тёплые низкие барабаны и мягкие тарелки","v":"ander-pop-indie","fx":{"low":1.5,"mid":0,"high":-1,"rev":0.12,"revLen":1.0,"thr":-14,"ratio":2,"gain":2,"sat":0.5},"faders":{"amb":45,"verb":65,"oh":63}},
+  {"key":"soft","label":"AVL Soft Pop","detail":"Лёгкий звук, компактная бочка и мягкий малый","v":"ander-pop-soft","fx":{"low":0,"mid":-0.5,"high":0.5,"rev":0.1,"revLen":0.8,"thr":-13,"ratio":1.7,"gain":1.8,"sat":0.4},"faders":{"amb":40,"verb":50,"oh":62}}],
  electro:[
   {key:'original',label:'Electro 808 Classic',detail:'Прежняя электронная установка'},
   {key:'deep',label:'Analog Deep',detail:'Синтезированные саб-бочка, хлопок и шумовые тарелки',v:'ander-electro-deep',fx:{low:1,mid:0,high:0,rev:.02,revLen:.35,thr:-12,ratio:2,gain:1,sat:.45},faders:{amb:0,verb:15}},
-  {key:'punch',label:'Analog Punch',detail:'Синтезированные короткие ударные и яркие хэты',v:'ander-electro-punch',fx:{low:1,mid:0,high:1,rev:.04,revLen:.45,thr:-14,ratio:2.4,gain:2,sat:.6},faders:{amb:0,verb:25}}]
+  {key:'punch',label:'Analog Punch',detail:'Синтезированные короткие ударные и яркие хэты',v:'ander-electro-punch',fx:{low:1,mid:0,high:1,rev:.04,revLen:.45,thr:-14,ratio:2.4,gain:2,sat:.6},faders:{amb:0,verb:25}},
+  {"key":"snap","label":"Analog Snap","detail":"Короткая упругая бочка, многослойный хлопок","v":"ander-electro-snap","fx":{"low":1,"mid":0,"high":1,"rev":0.035,"revLen":0.45,"thr":-14,"ratio":2.4,"gain":1.8,"sat":0.5},"faders":{"amb":0,"verb":20,"oh":50}},
+  {"key":"industrial","label":"Industrial Pulse","detail":"Глубокая бочка, FM-малый, металлические тарелки","v":"ander-electro-industrial","fx":{"low":2,"mid":-1,"high":1.5,"rev":0.02,"revLen":0.35,"thr":-16,"ratio":3,"gain":2,"sat":0.8},"faders":{"amb":0,"verb":12,"oh":50}}]
 };
 function resolveKit(id,key){
  const genre=KITS.find(k=>k.id===id)||KITS[0], options=KIT_VARIANTS[genre.id];

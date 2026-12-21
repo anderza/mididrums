@@ -11,8 +11,8 @@ android {
         minSdk 24
         targetSdk 34
         // every CI build gets a higher number so Android installs it as an update
-        // Version 1.45 imports the approved Multi Kit release; subsequent CI builds increment it.
-        def buildMinor = Math.max(45, (System.getenv('GITHUB_RUN_NUMBER') ?: '36').toInteger() + 9)
+        // Version 1.46 imports the approved 30-kit fullscreen release; subsequent CI builds increment it.
+        def buildMinor = Math.max(46, (System.getenv('GITHUB_RUN_NUMBER') ?: '37').toInteger() + 9)
         versionCode(100 + buildMinor)
         versionName('1.' + buildMinor)
     }
@@ -47,3 +47,12 @@ android {
     // the player page embeds its drum samples; keep it uncompressed-friendly and never strip it
     androidResources { noCompress 'html' }
 }
+
+// Generate the large embedded WebView asset from the tracked source banks.
+def generatePlayerPage = tasks.register('generatePlayerPage', Exec) {
+    workingDir rootProject.projectDir
+    commandLine(System.getProperty('os.name').toLowerCase().contains('win') ? 'python' : 'python3', 'web/build.py')
+    inputs.files(rootProject.file('web/template.html'), rootProject.file('web/kitdata.json'), rootProject.file('web/instdata.json'), rootProject.file('web/build.py'))
+    outputs.file(file('src/main/assets/index.html'))
+}
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn(generatePlayerPage) }

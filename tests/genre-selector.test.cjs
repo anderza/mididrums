@@ -9,12 +9,13 @@ vm.runInContext(section('const KITS =','const GROUPS =')+section('let genreChoic
 const run=s=>vm.runInContext(s,ctx);
 const event=(id,type,extra={})=>({target:{closest:()=>({dataset:{id,...extra}})},button:0,clientX:10,clientY:10,pointerId:1,preventDefault(){},type,...extra});
 (async()=>{
- const counts=run('Object.values(KIT_VARIANTS).map(x=>x.length)');assert.equal(counts.join(','),'3,3,3,3,3,3');
+ const counts=run('Object.values(KIT_VARIANTS).map(x=>x.length)');assert.equal(counts.join(','),'5,5,5,5,5,5');
  for(const genre of Object.keys(run('KIT_VARIANTS'))){
   const opts=run('KIT_VARIANTS['+JSON.stringify(genre)+']');
   for(const v of opts){
    const kit=run('resolveKit('+JSON.stringify(genre)+','+JSON.stringify(v.key)+')');
-   assert(data.k[kit.v]);assert(kit.fx&&kit.mixKey);
+   assert(data.k[kit.v]);assert(kit.fx&&kit.mixKey);if(genre!=='electro')assert(!['0','11','16','21'].includes(kit.v));
+   for(const n of [36,38,42,45,49,51])assert(data.k[kit.v][n]&&data.s[data.k[kit.v][n][0]]);
    assert(await run('useKit('+JSON.stringify(genre)+','+JSON.stringify(v.key)+',true)'));
    assert.equal(run('kit.variant'),v.key);
    assert(run('[...kitHashes()].every(h=>!!decoded[h])'));
@@ -29,6 +30,6 @@ const event=(id,type,extra={})=>({target:{closest:()=>({dataset:{id,...extra}})}
  await $('kitOptions').listeners.click(event('punk','click',{variant:'ludwig'}));
  assert.equal(run('kit.variant'),'ludwig');assert.equal(JSON.parse(storage.kitVariants1).punk,'ludwig');assert(auditions>0);
  now+=1500;k.listeners.pointerdown(event('rock','pointerdown'));k.listeners.pointerup(event('rock','pointerup'));await k.listeners.click(event('rock','click'));
- assert.equal(run('kit.id'),'rock');assert.equal(run('kit.variant'),'power'); // retained prior selection
- console.log('18 genre options, per-genre persistence, preload, long-press release suppression, tap, whole-kit selection: passed');
+ assert.equal(run('kit.id'),'rock');assert.equal(run('kit.variant'),'hard'); // retained prior selection
+ console.log('30 genre options, per-genre persistence, preload, long-press release suppression, tap, whole-kit selection: passed');
 })().catch(e=>{console.error(e);process.exit(1)});
